@@ -1158,3 +1158,26 @@ th {
 .barangay-scope-label{display:inline-block;margin:0 0 14px;padding:8px 12px;border-radius:10px;background:#eef7f3;color:#245b48;font-size:13px}
 .barangay-scope-label strong{color:#174b37}
 #barangayScopeNotice{font-size:13px}
+
+/* Mobile drawer logout action */
+.drawer-logout {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:auto;
+    padding:14px 12px;
+    border-top:1px solid #ffffff24;
+    color:#ffd6d6;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:10px;
+}
+.drawer-logout:hover,.drawer-logout:focus {
+    background:#ffffff16;
+    color:#ffffff;
+}
+.drawer-logout img {
+    width:22px;
+    height:22px;
+    object-fit:contain;
+}

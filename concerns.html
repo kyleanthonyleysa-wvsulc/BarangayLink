@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Community Concerns | BarangayLink
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="./css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="app">
+   <aside class="sidebar">
+    <a class="brand" href="index.html">
+     <div class="brand-mark">
+      <img alt="BarangayLink logo" src="assets/barangaylink-logo-white.png"/>
+     </div>
+     <div>
+      <strong>
+       Barangay
+       <span style="color:#56d89b">
+        Link
+       </span>
+      </strong>
+      <small>
+       One trusted connection.
+      </small>
+     </div>
+    </a>
+    <nav class="navlinks">
+     <a class="" href="index.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/home.png"/>
+      </span>
+      Home
+     </a>
+     <a class="" href="services.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/services.png"/>
+      </span>
+      Services
+     </a>
+     <a class="" href="events.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/events.png"/>
+      </span>
+      Events
+     </a>
+     <a class="" href="announcements.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/announcements.png"/>
+      </span>
+      Announcements
+     </a>
+     <a class="active" href="concerns.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/concerns.png"/>
+      </span>
+      Concerns
+     </a>
+     <a class="" href="profile.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/profile.png"/>
+      </span>
+      Profile
+     </a>
+    </nav>
+    <a class="navlinks" href="#" onclick="logout()" style="padding:12px;color:#d7e8ed">
+     ↪ Log Out
+    </a>
+   </aside>
+   <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileMenu()">
+   </div>
+   <aside aria-label="Mobile navigation" class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-head">
+     <div class="drawer-brand">
+      <img alt="" src="assets/barangaylink-logo-white.png"/>
+      <div>
+       <strong>
+        Barangay
+        <span style="color:#56d89b">
+         Link
+        </span>
+       </strong>
+       <small>
+        One trusted connection.
+       </small>
+      </div>
+     </div>
+     <button aria-label="Close menu" class="drawer-close" onclick="closeMobileMenu()">
+      ×
+     </button>
+    </div>
+    <nav class="navlinks">
+     <a class="" href="index.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/home.png"/>
+      </span>
+      Home
+     </a>
+     <a class="" href="services.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/services.png"/>
+      </span>
+      Services
+     </a>
+     <a class="" href="events.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/events.png"/>
+      </span>
+      Events
+     </a>
+     <a class="" href="announcements.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/announcements.png"/>
+      </span>
+      Announcements
+     </a>
+     <a class="active" href="concerns.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/concerns.png"/>
+      </span>
+      Concerns
+     </a>
+     <a class="" href="profile.html">
+      <span class="ico">
+       <img alt="" class="png-icon" src="assets/icons/profile.png"/>
+      </span>
+      Profile
+     </a>
+    </nav>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <button aria-label="Open navigation" class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <img alt="" class="png-icon" src="assets/icons/menu.png"/>
+     </button>
+     <div class="search">
+      <input aria-label="Search" oninput="toast('Search is a visual demo in this version.')" placeholder="⌕  Search..."/>
+     </div>
+     <div class="user-chip">
+      <div class="avatar">
+       <img alt="" class="png-icon" src="assets/icons/user.png"/>
+      </div>
+      <div class="user-label">
+       <strong class="user-name">
+        Juan Dela Cruz
+       </strong>
+       <small>
+        Resident
+       </small>
+      </div>
+     </div>
+    </header>
+    <section class="content">
+
+        <div class="page-title">
+<div>
+                <h1>Community Concerns</h1>
+                <p>View your submitted concerns and follow their status.</p>
+            </div>
+        </div>
+
+        <!-- CONCERN FILTER TABS -->
+        <div class="tabs">
+            <button class="tab active" onclick="filterItems('concerns','All'); setTab(this)">
+                All
+            </button>
+
+            <button class="tab" onclick="filterItems('concerns','Open'); setTab(this)">
+                Open
+            </button>
+
+            <button class="tab" onclick="filterItems('concerns','In Progress'); setTab(this)">
+                In Progress
+            </button>
+
+            <button class="tab" onclick="filterItems('concerns','Resolved'); setTab(this)">
+                Resolved
+            </button>
+        </div>
+
+        <!-- SUBMIT CONCERN BUTTON -->
+        <button
+            class="btn"
+            style="width:100%; margin:16px 0"
+            onclick="toggleConcernForm()"
+        >
+            ＋ Submit a Concern
+        </button>
+
+        <!-- SUBMIT CONCERN FORM -->
+        <section id="concernForm" class="card" style="display:none; margin-bottom:18px">
+
+            <h2>Submit a Concern</h2>
+
+            <form
+                class="form-grid"
+                onsubmit="submitDemo(event,'Your concern has been submitted.')"
+            >
+
+                <div class="field">
+                    <label>Concern Category</label>
+
+                    <select required>
+                        <option value="">Choose category</option>
+                        <option>Infrastructure</option>
+                        <option>Safety</option>
+                        <option>Environment</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Location / Purok</label>
+                    <input
+                        type="text"
+                        placeholder="e.g. Purok 1"
+                        required
+                    >
+                </div>
+
+                <div class="field" style="grid-column:1/-1">
+                    <label>Describe the concern</label>
+
+                    <textarea
+                        placeholder="Explain the issue clearly."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn" type="submit">
+                        Submit Concern
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- SUBMITTED CONCERNS LIST -->
+        <div class="item-list">
+
+            <article class="item" data-barangay="All Barangays" data-filter="Open" data-group="concerns">
+
+                <div class="item-icon">
+                    <img src="assets/icons/water.png" alt="" class="png-icon">
+                </div>
+
+                <div class="item-body">
+                    <strong>Clogged Drainage near Purok 1</strong>
+
+                    <p>
+                        Infrastructure · Oct 25, 2026
+                        <br>
+                        Submitted by: Verified Resident
+                    </p>
+                </div>
+
+                <span class="tag yellow">Open</span>
+
+            </article>
+
+            <article class="item" data-barangay="All Barangays" data-filter="In Progress" data-group="concerns">
+
+                <div class="item-icon">
+                    <img src="assets/icons/light.png" alt="" class="png-icon">
+                </div>
+
+                <div class="item-body">
+                    <strong>Streetlight Not Working</strong>
+
+                    <p>
+                        Safety · Oct 20, 2026
+                        <br>
+                        Submitted by: Verified Resident
+                    </p>
+                </div>
+
+                <span class="tag blue">In Progress</span>
+
+            </article>
+
+            <article class="item" data-barangay="All Barangays" data-filter="Resolved" data-group="concerns">
+
+                <div class="item-icon">
+                    <img src="assets/icons/cleaning.png" alt="" class="png-icon">
+                </div>
+
+                <div class="item-body">
+                    <strong>Littering in Public Area</strong>
+
+                    <p>
+                        Environment · Oct 15, 2026
+                        <br>
+                        Submitted by: Verified Resident
+                    </p>
+                </div>
+
+                <span class="tag green">Resolved</span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+        </main>
+
+        <nav class="bottom-nav">
+            <a class="" href="index.html"><img class="png-icon" src="assets/icons/home.png" alt=""><span>Home</span></a>
+            <a class="" href="services.html"><img class="png-icon" src="assets/icons/services.png" alt=""><span>Services</span></a>
+            <a class="" href="events.html"><img class="png-icon" src="assets/icons/events.png" alt=""><span>Events</span></a>
+            <a class="" href="announcements.html"><img class="png-icon" src="assets/icons/announcements.png" alt=""><span>Updates</span></a>
+        </nav>
+  </div>
+  <script src="js/script.js">
+  </script>
+ </body>
+</html>
